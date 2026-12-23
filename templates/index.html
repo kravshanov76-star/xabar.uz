@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}daryo17 — So'nggi yangiliklar{% endblock %}
+
+{% block style %}
+<style>
+  .bolim{display:flex;align-items:center;gap:13px;margin:6px 0 20px}
+  .bolim h1{font-size:26px;letter-spacing:-.6px}
+  .bolim .chiziq{flex:1;height:2px;background:linear-gradient(90deg,var(--qizil),transparent)}
+  .nuqta{width:11px;height:11px;border-radius:50%;background:var(--qizil)}
+  .davrlar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+  .davrlar a{padding:10px 19px;border-radius:30px;background:var(--karta);border:1px solid var(--chiziq);font-weight:800;font-size:14px}
+  .davrlar a:hover{border-color:var(--qizil);color:var(--qizil)}
+  .davrlar .hozir{background:var(--kok);color:#fff;border-color:transparent}
+  .yuqori{display:grid;grid-template-columns:2fr 1fr;gap:22px}
+  .katta{position:relative;min-height:480px;border-radius:20px;overflow:hidden;background:#0a1830;display:block}
+  .katta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .katta:hover img{transform:scale(1.06)}
+  .katta .soya{position:absolute;inset:0;background:linear-gradient(to top,rgba(3,10,26,.93),rgba(3,10,26,.25) 55%,transparent)}
+  .katta .matn{position:absolute;left:0;right:0;bottom:0;padding:30px;color:#fff}
+  .belgi{display:inline-block;background:var(--qizil);color:#fff;padding:5px 12px;border-radius:30px;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+  .vaqt{font-size:13px;color:var(--xira);margin-left:9px}
+  .katta .vaqt{color:#d3def1}
+  .katta h2{font-size:36px;line-height:1.18;letter-spacing:-.8px;margin-top:13px}
+  .katta p{color:#d3def1;line-height:1.6;margin-top:11px}
+  .lenta{background:var(--karta);border:1px solid var(--chiziq);border-radius:20px;padding:22px}
+  .lenta h3{font-size:19px;margin-bottom:4px}
+  .lenta a{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--chiziq)}
+  .lenta a:last-child{border-bottom:0}
+  .lenta .soat{color:var(--qizil);font-weight:900;font-size:14px;min-width:46px}
+  .lenta h4{font-size:15px;line-height:1.42}
+  .lenta a:hover h4{color:var(--moviy)}
+  .qator{display:flex;flex-wrap:wrap;gap:22px}
+  .karta{flex:1 1 320px;background:var(--karta);border:1px solid var(--chiziq);border-radius:20px;overflow:hidden;display:block;transition:.3s}
+  .karta:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,42,91,.14)}
+  .karta .rasm{height:210px;overflow:hidden}
+  .karta img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .karta:hover img{transform:scale(1.08)}
+  .karta .matn{padding:20px}
+  .karta h2{font-size:19px;line-height:1.36;margin-top:11px}
+  .karta:hover h2{color:var(--moviy)}
+  .karta p{color:var(--xira);font-size:14px;line-height:1.65;margin-top:9px}
+  .batafsil{display:inline-block;color:var(--qizil);font-weight:900;font-size:14px;margin-top:14px}
+  .rasmsiz{width:100%;height:100%;min-height:210px;background:linear-gradient(135deg,var(--kok),var(--moviy) 55%,var(--qizil));display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:950}
+  .katta .rasmsiz{position:absolute;inset:0;font-size:50px}
+  .boshxabar{background:var(--karta);border:1px solid var(--chiziq);border-radius:20px;padding:60px 20px;text-align:center;color:var(--xira);font-size:17px}
+  @media(max-width:920px){.yuqori{grid-template-columns:1fr}.katta{min-height:370px}.katta h2{font-size:27px}}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="bolim"><span class="nuqta"></span>
+  <h1>{% if request.GET.category %}{{ list_news.0.get_category_display|default:"Yangiliklar" }}{% else %}Asosiy yangiliklar{% endif %}</h1>
+  <span class="chiziq"></span>
+</div>
+
+<div class="davrlar">
+  {% if davr > 0 %}
+  <a href="{% url 'list' %}?davr={{ keyingi_davr }}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}">← Yangiroq 2 hafta</a>
+  {% endif %}
+  <a class="hozir" href="{% url 'list' %}?davr=0{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}">
+    {% if davr == 0 %}Oxirgi 2 hafta{% else %}{{ davr }}-davr oldingi{% endif %}
+  </a>
+  <a href="{% url 'list' %}?davr={{ oldingi_davr }}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}">Oldingi 2 hafta →</a>
+</div>
+
+{% if list_news %}
+<div class="yuqori">
+  {% for x in list_news %}{% if forloop.first %}
+  <a class="katta" href="{% url 'detail' x.pk %}">
+    {% if x.image %}<img src="{{ x.image.url }}" alt="{{ x.title }}">{% else %}<div class="rasmsiz">daryo17</div>{% endif %}
+    <div class="soya"></div>
+    <div class="matn">
+      <span class="belgi">{{ x.get_category_display }}</span><span class="vaqt">{{ x.created_at|date:"d.m.Y, H:i" }}</span>
+      <h2>{{ x.title }}</h2>
+      <p>{{ x.body|truncatewords:24 }}</p>
+    </div>
+  </a>
+  {% endif %}{% endfor %}
+
+  <div class="lenta">
+    <h3>So'nggi yangiliklar</h3>
+    {% for x in list_news %}{% if forloop.counter <= 6 %}
+    <a href="{% url 'detail' x.pk %}">
+      <span class="soat">{{ x.created_at|date:"H:i" }}</span>
+      <h4>{{ x.title }}</h4>
+    </a>
+    {% endif %}{% endfor %}
+  </div>
+</div>
+
+<div class="bolim" style="margin-top:38px"><span class="nuqta"></span><h1>Barcha yangiliklar</h1><span class="chiziq"></span></div>
+
+<div class="qator">
+  {% for x in list_news %}
+  <a class="karta" href="{% url 'detail' x.pk %}">
+    <div class="rasm">{% if x.image %}<img src="{{ x.image.url }}" alt="{{ x.title }}">{% else %}<div class="rasmsiz">daryo17</div>{% endif %}</div>
+    <div class="matn">
+      <span class="belgi">{{ x.get_category_display }}</span><span class="vaqt">{{ x.created_at|date:"d.m.Y, H:i" }}</span>
+      <h2>{{ x.title }}</h2>
+      <p>{{ x.body|truncatewords:16 }}</p>
+      <span class="batafsil">Batafsil →</span>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="boshxabar">Bu bo'limda hozircha yangilik yo'q.</div>
+{% endif %}
+{% endblock %}

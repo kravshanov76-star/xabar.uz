@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Kirish — daryo17{% endblock %}
+
+{% block style %}
+<style>
+  .kirish{max-width:440px;margin:40px auto;background:var(--karta);border:1px solid var(--chiziq);border-radius:22px;padding:38px}
+  .kirish h1{font-size:27px;letter-spacing:-.6px;text-align:center}
+  .kirish .izoh{color:var(--xira);font-size:14px;text-align:center;margin:9px 0 26px}
+  .kirish label{display:block;font-weight:800;font-size:14px;margin:18px 0 8px}
+  .kirish input{width:100%;padding:14px 16px;border:1px solid var(--chiziq);border-radius:14px;background:var(--fon);color:var(--matn);font-size:15px}
+  .kirish input:focus{outline:2px solid var(--moviy);border-color:transparent}
+  .xato{background:rgba(227,30,43,.1);color:var(--qizil);border-radius:14px;padding:13px 16px;font-size:14px;font-weight:700}
+  .kirish-tugma{width:100%;margin-top:28px;padding:16px;border:0;border-radius:30px;background:var(--qizil);color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="kirish">
+  <h1>Kirish</h1>
+  <p class="izoh">Yangilik kiritish uchun login qiling.</p>
+  {% if form.errors %}<div class="xato">Login yoki parol xato, qayta urinib ko'ring.</div>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <label>Login</label>
+    {{ form.username }}
+    <label>Parol</label>
+    {{ form.password }}
+    <button class="kirish-tugma" type="submit">Kirish</button>
+  </form>
+</div>
+{% endblock %}

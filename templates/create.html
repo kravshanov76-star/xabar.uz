@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if object %}Yangilikni yangilash{% else %}Yangilik kiritish{% endif %} — daryo17{% endblock %}
+
+{% block style %}
+<style>
+  .forma{max-width:760px;margin:0 auto;background:var(--karta);border:1px solid var(--chiziq);border-radius:22px;padding:34px}
+  .forma h1{font-size:27px;letter-spacing:-.6px;margin-bottom:8px}
+  .forma .izoh{color:var(--xira);font-size:14px;margin-bottom:26px}
+  .forma label{display:block;font-weight:800;font-size:14px;margin:20px 0 8px}
+  .forma input[type=text],.forma textarea,.forma select{width:100%;padding:14px 16px;border:1px solid var(--chiziq);border-radius:14px;background:var(--fon);color:var(--matn);font-size:15px;font-family:inherit}
+  .forma textarea{min-height:220px;resize:vertical;line-height:1.65}
+  .forma input:focus,.forma textarea:focus,.forma select:focus{outline:2px solid var(--moviy);border-color:transparent}
+  .forma input[type=file]{width:100%;padding:13px;border:1px dashed var(--chiziq);border-radius:14px;background:var(--fon);color:var(--matn)}
+  .xato{color:var(--qizil);font-size:13px;margin-top:6px}
+  .saqlash{width:100%;margin-top:30px;padding:16px;border:0;border-radius:30px;background:var(--qizil);color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+  .orqaga{display:block;text-align:center;margin-top:16px;color:var(--xira);font-weight:700;font-size:14px}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="forma">
+  <h1>{% if object %}Yangilikni yangilash{% else %}Yangilik kiritish{% endif %}</h1>
+  <p class="izoh">Sarlavha, matn, rasm va bo'limni tanla.</p>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label>Sarlavha</label>
+    {{ form.title }}
+    {% if form.title.errors %}<div class="xato">{{ form.title.errors.0 }}</div>{% endif %}
+    <label>Matn</label>
+    {{ form.body }}
+    {% if form.body.errors %}<div class="xato">{{ form.body.errors.0 }}</div>{% endif %}
+    <label>Rasm</label>
+    {{ form.image }}
+    {% if form.image.errors %}<div class="xato">{{ form.image.errors.0 }}</div>{% endif %}
+    <label>Bo'lim</label>
+    {{ form.category }}
+    {% if form.category.errors %}<div class="xato">{{ form.category.errors.0 }}</div>{% endif %}
+    <button class="saqlash" type="submit">{% if object %}Saqlash{% else %}Chop etish{% endif %}</button>
+  </form>
+  <a class="orqaga" href="{% url 'list' %}">← Bosh sahifaga qaytish</a>
+</div>
+{% endblock %}

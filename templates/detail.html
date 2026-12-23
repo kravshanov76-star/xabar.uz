@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ detail_news.title }} — daryo17{% endblock %}
+
+{% block style %}
+<style>
+  .maqola{max-width:860px;margin:0 auto;background:var(--karta);border:1px solid var(--chiziq);border-radius:22px;overflow:hidden}
+  .maqola .rasm{width:100%;max-height:500px;object-fit:cover;display:block}
+  .maqola .ich{padding:34px}
+  .belgi{display:inline-block;background:var(--qizil);color:#fff;padding:5px 12px;border-radius:30px;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+  .vaqt{font-size:13px;color:var(--xira);margin-left:9px}
+  .maqola h1{font-size:34px;line-height:1.22;letter-spacing:-.7px;margin:16px 0 14px}
+  .muallif{color:var(--xira);font-size:14px;padding-bottom:18px;border-bottom:1px solid var(--chiziq);margin-bottom:22px}
+  .muallif b{color:var(--matn)}
+  .matn{font-size:17px;line-height:1.85;white-space:pre-line}
+  .tugmalar{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px solid var(--chiziq)}
+  .tugmalar a{padding:12px 24px;border-radius:30px;font-weight:800;font-size:14px;border:1px solid var(--chiziq)}
+  .tugmalar .kok{background:var(--kok);color:#fff;border-color:transparent}
+  .tugmalar .ochir{background:var(--qizil);color:#fff;border-color:transparent}
+  @media(max-width:600px){.maqola .ich{padding:22px}.maqola h1{font-size:26px}}
+</style>
+{% endblock %}
+
+{% block content %}
+<article class="maqola">
+  {% if detail_news.image %}<img class="rasm" src="{{ detail_news.image.url }}" alt="{{ detail_news.title }}">{% endif %}
+  <div class="ich">
+    <span class="belgi">{{ detail_news.get_category_display }}</span>
+    <span class="vaqt">{{ detail_news.created_at|date:"d.m.Y, H:i" }}</span>
+    <h1>{{ detail_news.title }}</h1>
+    <div class="muallif">Muallif: <b>{{ detail_news.author.username|default:"daryo17" }}</b></div>
+    <div class="matn">{{ detail_news.body }}</div>
+    <div class="tugmalar">
+      <a href="{% url 'list' %}">← Bosh sahifa</a>
+      {% if user == detail_news.author or user.is_staff %}
+      <a class="kok" href="{% url 'update' detail_news.pk %}">Yangilash</a>
+      <a class="ochir" href="{% url 'delete' detail_news.pk %}">O'chirish</a>
+      {% endif %}
+    </div>
+  </div>
+</article>
+{% endblock %}

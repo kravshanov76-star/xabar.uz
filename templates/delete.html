@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}O'chirish — daryo17{% endblock %}
+
+{% block style %}
+<style>
+  .tasdiq{max-width:560px;margin:40px auto;background:var(--karta);border:1px solid var(--chiziq);border-radius:22px;padding:38px;text-align:center}
+  .tasdiq .belgi-katta{font-size:46px;margin-bottom:14px}
+  .tasdiq h1{font-size:24px;letter-spacing:-.5px;line-height:1.35}
+  .tasdiq p{color:var(--xira);line-height:1.65;margin:14px 0 6px}
+  .tasdiq .sarlavha{color:var(--matn);font-weight:800}
+  .tugmalar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .tugmalar button,.tugmalar a{padding:14px 30px;border-radius:30px;font-weight:900;font-size:15px;cursor:pointer;border:1px solid var(--chiziq);background:var(--karta);color:var(--matn)}
+  .tugmalar .ochir{background:var(--qizil);color:#fff;border-color:transparent}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="tasdiq">
+  <div class="belgi-katta">🗑️</div>
+  <h1>Rostdan ham o'chirasizmi?</h1>
+  <p class="sarlavha">«{{ delete.title }}»</p>
+  <p>O'chirilgach qaytarib bo'lmaydi.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="tugmalar">
+      <a href="{% url 'detail' delete.pk %}">Yo'q, qoldirish</a>
+      <button class="ochir" type="submit">Ha, o'chirish</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

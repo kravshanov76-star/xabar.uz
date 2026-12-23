@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}daryo17 — Yangiliklar{% endblock %}</title>
+<style>
+  :root{--fon:#f4f6fa;--karta:#fff;--matn:#141a26;--xira:#6d7686;--kok:#0b2a5b;--moviy:#1266d6;--qizil:#e31e2b;--chiziq:#e3e8f0}
+  body.qorongi{--fon:#090e18;--karta:#111a2b;--matn:#eef2f9;--xira:#98a5ba;--chiziq:#22314d}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:var(--fon);color:var(--matn)}
+  a{text-decoration:none;color:inherit}
+  .ichki{max-width:1240px;margin:0 auto;padding:0 16px}
+  .tepa{background:var(--kok);color:#cfe0f7;font-size:13px;padding:8px 0}
+  .tepa .ichki{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .tepa b{color:#fff}
+  header{background:var(--karta);border-bottom:1px solid var(--chiziq);position:sticky;top:0;z-index:50}
+  .bosh{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0 12px}
+  .logo{font-size:42px;font-weight:950;letter-spacing:-2px;color:var(--kok)}
+  body.qorongi .logo{color:#fff}
+  .logo span{color:var(--qizil)}
+  .ong{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .tugma{padding:11px 20px;border-radius:30px;font-weight:800;font-size:14px;border:1px solid var(--chiziq);background:var(--karta);color:var(--matn);cursor:pointer}
+  .qizil{background:var(--qizil);color:#fff;border-color:transparent}
+  .rejim{width:43px;height:43px;border-radius:50%;border:1px solid var(--chiziq);background:var(--karta);color:var(--matn);cursor:pointer;font-size:18px}
+  nav{border-top:1px solid var(--chiziq)}
+  nav .ichki{display:flex;gap:4px;overflow-x:auto}
+  nav a{padding:13px 16px;font-weight:800;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent}
+  nav a:hover,nav a.faol{color:var(--qizil);border-bottom-color:var(--qizil)}
+  main{padding:28px 0 10px}
+  footer{background:#071426;color:#9fb2cd;margin-top:60px;padding:44px 0 28px}
+  footer .logo{color:#fff;font-size:34px}
+  footer p{margin-top:10px;font-size:14px;line-height:1.65}
+  footer .past{border-top:1px solid #1b2c47;margin-top:28px;padding-top:18px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media(max-width:600px){.logo{font-size:32px}.tugma{padding:10px 14px}}
+</style>
+{% block style %}{% endblock %}
+</head>
+<body>
+
+<div class="tepa"><div class="ichki">
+  <span><b>{% now "d.m.Y" %}</b> &nbsp; O'zbekiston va jahon yangiliklari</span>
+  <span>{% if user.is_authenticated %}Salom, <b>{{ user.username }}</b>{% else %}Mehmon{% endif %}</span>
+</div></div>
+
+<header>
+  <div class="ichki bosh">
+    <a class="logo" href="{% url 'list' %}">daryo<span>17</span></a>
+    <div class="ong">
+      <button class="rejim" onclick="rejim()" title="Qorong'i rejim">◐</button>
+      {% if user.is_authenticated %}
+      <a class="tugma qizil" href="{% url 'create' %}">+ Yangilik kiritish</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="tugma" type="submit">Chiqish</button></form>
+      {% else %}
+      <a class="tugma qizil" href="{% url 'login' %}">Kirish</a>
+      {% endif %}
+    </div>
+  </div>
+  <nav><div class="ichki">
+    <a class="{% if not request.GET.category %}faol{% endif %}" href="{% url 'list' %}">Bosh sahifa</a>
+    <a class="{% if request.GET.category == 'ozbekiston' %}faol{% endif %}" href="{% url 'list' %}?category=ozbekiston">O'zbekiston</a>
+    <a class="{% if request.GET.category == 'jahon' %}faol{% endif %}" href="{% url 'list' %}?category=jahon">Jahon</a>
+    <a class="{% if request.GET.category == 'iqtisodiyot' %}faol{% endif %}" href="{% url 'list' %}?category=iqtisodiyot">Iqtisodiyot</a>
+    <a class="{% if request.GET.category == 'sport' %}faol{% endif %}" href="{% url 'list' %}?category=sport">Sport</a>
+    <a class="{% if request.GET.category == 'texnologiya' %}faol{% endif %}" href="{% url 'list' %}?category=texnologiya">Texnologiya</a>
+    <a class="{% if request.GET.category == 'madaniyat' %}faol{% endif %}" href="{% url 'list' %}?category=madaniyat">Madaniyat</a>
+  </div></nav>
+</header>
+
+<main><div class="ichki">
+{% block content %}{% endblock %}
+</div></main>
+
+<footer><div class="ichki">
+  <div class="logo">daryo<span>17</span></div>
+  <p>O'zbekiston va jahon yangiliklari, tezkor va ishonchli.</p>
+  <div class="past"><span>© {% now "Y" %} daryo17</span><span>Bosh sahifa • Yangiliklar • Aloqa</span></div>
+</div></footer>
+
+<script>
+if (localStorage.getItem('rejim') === 'qorongi') document.body.classList.add('qorongi');
+function rejim() {
+    document.body.classList.toggle('qorongi');
+    localStorage.setItem('rejim', document.body.classList.contains('qorongi') ? 'qorongi' : 'yorug');
+}
+</script>
+</body>
+</html>
